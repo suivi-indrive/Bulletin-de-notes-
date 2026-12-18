@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Gestion des Notes & Bulletins</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="app-header no-print">
+    <h1>📊 Gestion Scolaire</h1>
+    <p id="header-info">Année : 2026-2027</p>
+  </header>
+
+  <nav class="nav-tabs no-print">
+    <button class="tab-btn active" data-tab="dashboard">Accueil</button>
+    <button class="tab-btn" data-tab="eleves">Élèves</button>
+    <button class="tab-btn" data-tab="notes">Notes</button>
+    <button class="tab-btn" data-tab="bulletin">Bulletin</button>
+    <button class="tab-btn" data-tab="matieres">Matières</button>
+    <button class="tab-btn" data-tab="parametres">Réglages</button>
+  </nav>
+
+  <main class="container">
+    <!-- TABLEAU DE BORD -->
+    <section id="dashboard" class="tab-content active no-print">
+      <div class="stats-grid">
+        <div class="stat-card">
+          <span class="stat-num" id="stat-eleves">0</span>
+          <span class="stat-label">Élèves</span>
+        </div>
+        <div class="stat-card">
+          <span class="stat-num" id="stat-matieres">0</span>
+          <span class="stat-label">Matières</span>
+        </div>
+        <div class="stat-card">
+          <span class="stat-num" id="stat-moyenne">0.00</span>
+          <span class="stat-label">Moyenne Classe /10 (T1)</span>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2>Classement de la classe</h2>
+        <div class="form-row">
+          <label for="dash-trimestre">Trimestre :</label>
+          <select id="dash-trimestre">
+            <option value="1">1er Trimestre</option>
+            <option value="2">2ème Trimestre</option>
+            <option value="3">3ème Trimestre</option>
+            <option value="annuel">Annuel</option>
+          </select>
+        </div>
+        <div class="table-responsive">
+          <table id="classement-table">
+            <thead>
+              <tr>
+                <th>Rang</th>
+                <th>N°</th>
+                <th>Nom & Prénom</th>
+                <th>Total</th>
+                <th>Moyenne /10</th>
+                <th>Observation</th>
+              </tr>
+            </thead>
+            <tbody></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- GESTION DES ÉLÈVES -->
+    <section id="eleves" class="tab-content no-print">
+      <div class="card">
+        <h2 id="form-eleve-title">Ajouter un élève</h2>
+        <form id="form-eleve">
+          <input type="hidden" id="eleve-id">
+          <div class="form-group">
+            <label>Nom et Prénom *</label>
+            <input type="text" id="eleve-nom" required placeholder="Ex: RAKOTO Jean">
+          </div>
+          <div class="form-row-2">
+            <div class="form-group">
+              <label>Classe *</label>
+              <input type="text" id="eleve-classe" required placeholder="Ex: CE2">
+            </div>
+            <div class="form-group">
+              <label>Numéro *</label>
+              <input type="number" id="eleve-numero" required min="1" placeholder="Ex: 1">
+            </div>
+          </div>
+          <div class="form-group">
+            <label>Année scolaire *</label>
+            <input type="text" id="eleve-annee" required value="2026-2027">
+          </div>
+          <div class="btn-group">
+            <button type="submit" class="btn btn-primary">Enregistrer</button>
+            <button type="button" id="btn-cancel-eleve" class="btn btn-secondary hidden">Annuler</button>
+          </div>
+        </form>
+      </div>
+
+      <div class="card">
+        <h2>Liste des élèves</h2>
+        <div class="table-responsive">
+          <table id="eleves-table">
+            <thead>
+              <tr>
+                <th>N°</th>
+                <th>Nom & Prénom</th>
+                <th>Classe</th>
+                <th>Actions</th>
+              </tr>
+            </thead>
+            <tbody></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- SAISIE DES NOTES -->
+    <section id="notes" class="tab-content no-print">
+      <div class="card">
+        <h2>Saisie des notes</h2>
+        <div class="form-row-2">
+          <div class="form-group">
+            <label>Élève</label>
+            <select id="notes-eleve"></select>
+          </div>
+          <div class="form-group">
+            <label>Trimestre</label>
+            <select id="notes-trimestre">
+              <option value="1">1er Trimestre</option>
+              <option value="2">2ème Trimestre</option>
+              <option value="3">3ème Trimestre</option>
+            </select>
+          </div>
+        </div>
+        <div id="notes-container"></div>
+        <button id="btn-save-notes" class="btn btn-primary btn-block mt-1">💾 Enregistrer les notes</button>
+      </div>
+    </section>
+
+    <!-- BULLETIN SCOLAIRE -->
+    <section id="bulletin" class="tab-content">
+      <div class="card no-print">
+        <div class="form-row-2">
+          <div class="form-group">
+            <label>Élève</label>
+            <select id="bul-eleve"></select>
+          </div>
+          <div class="form-group">
+            <label>Période</label>
+            <select id="bul-trimestre">
+              <option value="1">1er Trimestre</option>
+              <option value="2">2ème Trimestre</option>
+              <option value="3">3ème Trimestre</option>
+              <option value="annuel">Bulletin Annuel</option>
+            </select>
+          </div>
+        </div>
+        <button onclick="window.print()" class="btn btn-success btn-block">🖨️ Imprimer / Enregistrer en PDF</button>
+      </div>
+
+      <div id="bulletin-print-area" class="bulletin-paper">
+        <!-- Rempli dynamiquement par JS -->
+      </div>
+    </section>
+
+    <!-- GESTION DES MATIÈRES -->
+    <section id="matieres" class="tab-content no-print">
+      <div class="card">
+        <h2 id="form-matiere-title">Ajouter une matière</h2>
+        <form id="form-matiere">
+          <input type="hidden" id="matiere-id">
+          <div class="form-group">
+            <label>Nom de la matière *</label>
+            <input type="text" id="matiere-nom" required placeholder="Ex: Histoire">
+          </div>
+          <div class="form-row-2">
+            <div class="form-group">
+              <label>Barème (sur)</label>
+              <input type="number" id="matiere-bareme" required min="1" value="10">
+            </div>
+            <div class="form-group">
+              <label>Coefficient</label>
+              <input type="number" id="matiere-coef" required min="1" step="0.5" value="1">
+            </div>
+          </div>
+          <div class="btn-group">
+            <button type="submit" class="btn btn-primary">Enregistrer</button>
+            <button type="button" id="btn-cancel-matiere" class="btn btn-secondary hidden">Annuler</button>
+          </div>
+        </form>
+      </div>
+
+      <div class="card">
+        <h2>Matières enregistrées</h2>
+        <div class="table-responsive">
+          <table id="matieres-table">
+            <thead>
+              <tr>
+                <th>Matière</th>
+                <th>Barème</th>
+                <th>Coef</th>
+                <th>Actions</th>
+              </tr>
+            </thead>
+            <tbody></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- RÉGLAGES & SAUVEGARDE -->
+    <section id="parametres" class="tab-content no-print">
+      <div class="card">
+        <h2>Informations de l'école</h2>
+        <div class="form-group">
+          <label>Nom de l'école</label>
+          <input type="text" id="set-ecole" placeholder="Ex: École Primaire...">
+        </div>
+        <div class="form-group">
+          <label>Année scolaire par défaut</label>
+          <input type="text" id="set-annee" value="2026-2027">
+        </div>
+        <button id="btn-save-ecole" class="btn btn-primary btn-block">Enregistrer</button>
+      </div>
+
+      <div class="card">
+        <h2>Seuils des observations (sur 10)</h2>
+        <div id="seuils-list"></div>
+        <button id="btn-save-seuils" class="btn btn-primary btn-block mt-1">Sauvegarder les seuils</button>
+      </div>
+
+      <div class="card">
+        <h2>Sauvegarde & Export</h2>
+        <div class="btn-group-col">
+          <button id="btn-export" class="btn btn-success">📥 Exporter les données (JSON)</button>
+          <label class="btn btn-secondary file-label">
+            📤 Importer des données (JSON)
+            <input type="file" id="input-import" accept=".json" hidden>
+          </label>
+          <button id="btn-reset" class="btn btn-danger">🗑️ Réinitialiser toutes les données</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
